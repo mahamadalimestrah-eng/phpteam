@@ -1,0 +1,203 @@
+      * {
+        margin:0;
+        padding:0;
+        box-sizing:border-box; 
+        font-family:Inter,Arial;
+    }
+    body { 
+        color:#fff;
+        background:#111; 
+        color:#fff; 
+        display:flex; 
+        height:100vh; 
+        overflow:hidden;
+        transition: background 0.5s, color 0.5s;
+    }
+    #sidebar {
+        width:250px; 
+        background:#000; 
+        border-right:1px solid #333; 
+        padding:20px; 
+        display:flex; 
+        flex-direction:column; 
+        gap:20px;
+    }
+    #sidebar h2 {
+        font-size:24px; 
+        color:#f7c843; 
+        text-align:center; 
+        margin-bottom:15px;
+    }
+    .nav-btn {
+        padding:12px; 
+        border-radius:8px; 
+        background:#222; 
+        color:#fff; 
+        border:1px solid #333; 
+        text-align:left; 
+        cursor:pointer; 
+        transition:0.5s;
+        width:210px;
+    }
+    .nav-btn:hover {
+        background:#f7c843; 
+        color:#000;
+        transform: scale(1.1);
+    }
+    #main {
+        flex: 1;
+        padding:30px; 
+        overflow-y:auto;
+    }
+    #topBar {
+        display:flex; 
+        justify-content:space-between; 
+        align-items: center;
+        margin-bottom:20px;
+    }
+    #topBar img{
+       width: 50px;
+       height: 50px;
+        border-radius: 50%;
+    }
+    .search {
+        padding:10px; 
+        width:500px; 
+        border-radius:8px; 
+        border:1px solid #444; 
+        background:#1a1a1a; 
+        color:#fff;
+    }
+    .theme-btn {
+        padding:10px 18px; 
+        border-radius:8px; 
+        border:1px solid #444; 
+        background:#222; 
+        color:#fff; 
+        cursor:pointer;
+    }
+    table {
+        width:100%; 
+        border-collapse:collapse; 
+        margin-top:15px;
+    }
+    th, td {
+        padding:12px; 
+        border-bottom:1px solid #333;
+    }
+    th {
+        background:#222;
+    }
+    #dashboard{
+        display: none;
+        flex-direction: column;
+    }
+    #addmember {
+        position:fixed; 
+        inset:0; 
+        background:rgba(0,0,0,0.7); 
+        display:none; 
+        justify-content:center; 
+        align-items:center;
+    }
+    #addcoach {
+        position:fixed; 
+        inset:0; 
+        background:rgba(0,0,0,0.7); 
+        display:none; 
+        justify-content:center; 
+        align-items:center;
+    }
+    #addproduct {
+        position:fixed; 
+        inset:0; 
+        background:rgba(0,0,0,0.7); 
+        display:none; 
+        justify-content:center; 
+        align-items:center;
+    }
+    #addsection {
+        position:fixed; 
+        inset:0; 
+        background:rgba(0,0,0,0.7); 
+        display:none; 
+        justify-content:center; 
+        align-items:center;
+    }
+       #logout {
+        position:fixed; 
+        inset: 0;
+        background:rgba(0,0,0,0.7); 
+        display:none; 
+        justify-content:center; 
+        align-items:center;
+    }
+    .modalBox {
+        background:#111; 
+        padding:20px; 
+        border-radius:10px; 
+        width:350px;
+        display:flex;
+        flex-direction:column; 
+        gap:10px;
+        max-height: 80vh;
+        overflow-y: auto; 
+    }
+    .modalBox h2 {
+        color:#f7c843;
+        text-align:center;
+    }
+    .modal-href{
+        text-decoration: none;
+        color: black;
+        width:100%; 
+        padding:10px; 
+        border-radius:8px; 
+        background:#f7c843; 
+        border:0; 
+        cursor:pointer;
+        font-weight:bold;
+        margin-top:10px;
+        text-align: center;
+    }
+    .in {
+        width:100%; 
+        padding:10px; 
+        border-radius:8px; 
+        border:1px solid #444; 
+        background:#1a1a1a; 
+        color:#fff;
+    }
+    .modal-btn {
+        width:100%; 
+        padding:10px; 
+        border-radius:8px; 
+        background:#f7c843; 
+        color:#000; 
+        border:0; 
+        cursor:pointer;
+        font-weight:bold;
+        margin-top:10px;
+    }
+    .close{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    i:hover{
+        cursor: pointer;
+    }
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #222;  
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #f7c843;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ffdd55;
+    }

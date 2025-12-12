@@ -1,6 +1,7 @@
 <?php
 session_start();
 include "connect.php";
+include 'AdminFunctions.php';
 if($_SESSION["login"]!=true){
     header("Location:login.php");
 }
@@ -26,18 +27,19 @@ if($row1=mysqli_fetch_assoc($sql1)){
 <body onload="openSection('dashboard')">
 <div id="sidebar">
     <h2 id="titledashboard">GYM ADMIN</h2>
-    <button class="nav-btn" onclick="openSection('dashboard')">Dashboard</button>
-    <button class="nav-btn" onclick="openSection('members')">Members</button>
-    <button class="nav-btn" onclick="openSection('coaches')">Coaches</button>
-    <button class="nav-btn" onclick="openSection('products')">Products</button>
-    <button class="nav-btn" onclick="openSection('section')">Section</button>
-    <button class="nav-btn" onclick="openSection('logout');openModal()">Logout</button>
+    <a href="#?type=dashboard" class="nav-btn" onclick="openSection('dashboard')">Dashboard</a>
+    <a href="#?type=member" class="nav-btn" onclick="openSection('members')">Members</a>
+    <a href="#?type=coach" class="nav-btn" onclick="openSection('coaches')">Coaches</a>
+    <a href="#?type=product" class="nav-btn" onclick="openSection('products')">Products</a>
+    <a href="#?type=section" class="nav-btn" onclick="openSection('section')">Section</a>
+    <a href="#?type=logout" class="nav-btn" onclick="openSection('logout');openModal()">Logout</a>
 </div>
 
 <div id="main">
     <div id="topBar">
-        <form action="" method="post">
-        <input type="search" class="search" id="searchinput" placeholder="Search..." />
+        <form action="#" method="post">
+        <input type="search" class="search" id="searchinput" name="searchfield" placeholder="Search..." />
+        <input type="submit" class="btnsearch" name="searchbtn" value="Search">
         </form>
         <div id="account">
         <h2><?php echo "$adminusername";?></h2>
@@ -51,7 +53,19 @@ if($row1=mysqli_fetch_assoc($sql1)){
 <canvas id="gymGainsChart" style="width:100%; max-width:600px;height:100px"></canvas>
 </div>
  <table id="dataTable">
+ <?php
+ $where = $_POST['searchfield'] ?? '';
+ $type = $_GET['type'] ?? 'member';
+$searchquery="SELECT * FROM $type";
+switch($type){
+    case 'member': $searchquery .=" WHERE fname LIKE '%$where%'";
+}
+ if(isset($_POST["searchbtn"])){
+    $result=Search($type,$searchquery);
+    echo $result;
+ }
  
+ ?>
  </table>
 </div>
 <div id="addmember">

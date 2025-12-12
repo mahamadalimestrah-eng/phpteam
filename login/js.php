@@ -35,13 +35,17 @@ function openSection(sec){
     currentSection = sec;
     document.getElementById("title").innerText = sec.charAt(0).toUpperCase() + sec.slice(1);
     searchinput.placeholder="Search For "+sec.charAt(0).toUpperCase()+ sec.slice(1)+"...";
+    searchinput.name=sec;
     if(currentSection=="dashboard"){
        addbutton.style.display = "none";
        dashboard.style.display="flex";
        searchinput.placeholder="Search In Dashboard...";
+       searchinput.name="dashboard";
+       gainChart.style.display="flex";
     }else{
       addbutton.style.display = "flex";
       dashboard.style.display = "none";
+      gainChart.style.display="none";
     }
 }
 function openModal(){

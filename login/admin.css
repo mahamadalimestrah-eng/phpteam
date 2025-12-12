@@ -104,7 +104,7 @@
         background:#222;
     }
     #dashboard{
-        display: none;
+        display: flex;
         flex-direction: column;
     }
     #addmember {
@@ -194,6 +194,7 @@
         cursor:pointer;
         font-weight:bold;
         margin-top:10px;
+        display: none;
     }
     .close{
         display: flex;

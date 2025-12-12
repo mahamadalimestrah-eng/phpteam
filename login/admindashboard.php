@@ -2,6 +2,7 @@
 session_start();
 include "connect.php";
 include 'AdminFunctions.php';
+$result='';
 if($_SESSION["login"]!=true){
     header("Location:login.php");
 }
@@ -13,6 +14,25 @@ $sql1=mysqli_query($conn,$query1);
 if($row1=mysqli_fetch_assoc($sql1)){
     $adminid=$row1["Admin_id"];
 }
+ $where = $_POST['searchfield'] ?? '';
+ $type='dashboard';
+ $condition='';
+if(isset($_POST["members"])){
+     $type='member';
+     $condition .=" WHERE fname LIKE '%$where%'";
+}else if(isset($_POST["coaches"])){
+     $type='coach';
+     $condition .=" WHERE fname LIKE '%$where%'";
+}else if(isset($_POST["products"])){
+     $type='product';
+     $condition .=" WHERE type LIKE '%$where%'";
+}else if(isset($_POST["section"])){
+     $type='section';
+     $condition .=" WHERE `sec type` LIKE '%$where%'";
+}
+ if(isset($_POST["searchbtn"])){
+    $result=Search($type,$condition);
+ }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,21 +44,21 @@ if($row1=mysqli_fetch_assoc($sql1)){
    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
    <link rel="stylesheet" href="admin.css">
 </head>
-<body onload="openSection('dashboard')">
+<body onload="openSection('<?php echo $type;?>')">
 <div id="sidebar">
     <h2 id="titledashboard">GYM ADMIN</h2>
-    <a href="#?type=dashboard" class="nav-btn" onclick="openSection('dashboard')">Dashboard</a>
-    <a href="#?type=member" class="nav-btn" onclick="openSection('members')">Members</a>
-    <a href="#?type=coach" class="nav-btn" onclick="openSection('coaches')">Coaches</a>
-    <a href="#?type=product" class="nav-btn" onclick="openSection('products')">Products</a>
-    <a href="#?type=section" class="nav-btn" onclick="openSection('section')">Section</a>
-    <a href="#?type=logout" class="nav-btn" onclick="openSection('logout');openModal()">Logout</a>
+    <button class="nav-btn" onclick="openSection('dashboard')">Dashboard</button>
+    <button class="nav-btn" onclick="openSection('members')">Members</button>
+    <button class="nav-btn" onclick="openSection('coaches')">Coaches</button>
+    <button class="nav-btn" onclick="openSection('products')">Products</button>
+    <button class="nav-btn" onclick="openSection('section')">Section</button>
+    <button class="nav-btn" onclick="openSection('logout');openModal()">Logout</button>
 </div>
 
 <div id="main">
     <div id="topBar">
-        <form action="#" method="post">
-        <input type="search" class="search" id="searchinput" name="searchfield" placeholder="Search..." />
+        <form action="" method="post">
+       <input type="search" class="search" id="searchinput" name="searchfield" placeholder="Search..." />
         <input type="submit" class="btnsearch" name="searchbtn" value="Search">
         </form>
         <div id="account">
@@ -47,26 +67,12 @@ if($row1=mysqli_fetch_assoc($sql1)){
         </div>
     </div>
 
-    <h1 id="title">Members</h1>
+    <h1 id="title">Dashboard</h1>
     <button class="modal-btn" style="width:180px;margin-bottom:15px" id="addbutton" onclick="openModal()">+ Add New</button>
  <div id="dashboard">
-<canvas id="gymGainsChart" style="width:100%; max-width:600px;height:100px"></canvas>
+<canvas id="gymGainsChart" style="width:100%; max-width:600px;height:200px"></canvas>
 </div>
- <table id="dataTable">
- <?php
- $where = $_POST['searchfield'] ?? '';
- $type = $_GET['type'] ?? 'member';
-$searchquery="SELECT * FROM $type";
-switch($type){
-    case 'member': $searchquery .=" WHERE fname LIKE '%$where%'";
-}
- if(isset($_POST["searchbtn"])){
-    $result=Search($type,$searchquery);
-    echo $result;
- }
- 
- ?>
- </table>
+ <?php echo "<table id='dataTable'>$result</table>";?>
 </div>
 <div id="addmember">
     <div id="modal" class="modalBox">

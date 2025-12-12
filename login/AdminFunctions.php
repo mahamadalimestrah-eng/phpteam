@@ -1,7 +1,8 @@
 <?php
-function Search($type,$searchquery){
+function Search($type,$condition){
     include 'connect.php';
-    $sql=mysqli_query($conn,$searchquery);
+    $query="SELECT * FROM $type $condition";
+    $sql=mysqli_query($conn,$query);
     if($row=mysqli_fetch_assoc($sql)){
         if($type=='member'){
         return "<tr>
@@ -25,7 +26,62 @@ function Search($type,$searchquery){
              <td>{$row['phonenb']}</td>
              </tr>
              ";
-        }else{
+        }else if($type=='coach'){
+            return "<tr>
+             <td>fname</td>
+             <td>lname</td>
+             <td>age</td>
+             <td>gender</td>
+             <td>rate</td>
+             <td>salary</td>
+             <td>experience</td>
+             <td>phonenb</td>
+             <td>lock nb</td>
+             <td>trianing days</td> 
+             </tr>
+             <tr>
+             <td>{$row['fname']}</td>
+             <td>{$row['lname']}</td>
+             <td>{$row['age']}</td>
+             <td>{$row['gender']}</td>
+             <td>{$row['rate']}</td>
+             <td>{$row['salary']}</td>
+             <td>{$row['experience']}</td>
+             <td>{$row['phone nb']}</td>
+             <td>{$row['lock nb']}</td>
+             <td>{$row['training days']}</td>
+             </tr>
+             ";
+        }else if($type=='product'){
+            return "<tr>
+             <td>type</td>
+             <td>price</td>
+             <td>quantity</td> 
+             </tr>
+             <tr>
+             <td>{$row['type']}</td>
+             <td>{$row['price']}</td>
+             <td>{$row['quantity']}</td>
+             </tr>
+             ";
+        }else if($type=='section'){
+             return "<tr>
+             <td>section type</td>
+             <td>section price</td>
+             <td>course type</td>
+             <td>session time</td>
+             <td>session date</td> 
+             </tr>
+             <tr>
+             <td>{$row['sec type']}</td>
+             <td>{$row['sec price']}</td>
+             <td>{$row['course type']}</td>
+             <td>{$row['session time']}</td>
+             <td>{$row['session date']}</td>
+             </tr>
+             ";
+        } 
+        else{
             return "<tr style='color:red;'>No result Founded</tr>";
         }
     }

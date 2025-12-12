@@ -12,7 +12,6 @@ $sql1=mysqli_query($conn,$query1);
 if($row1=mysqli_fetch_assoc($sql1)){
     $adminid=$row1["Admin_id"];
 }
-$gain=100;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -40,7 +39,10 @@ $gain=100;
         <form action="" method="post">
         <input type="search" class="search" id="searchinput" placeholder="Search..." />
         </form>
+        <div id="account">
+        <h2><?php echo "$adminusername";?></h2>
         <img src="gymimage/gym.jpg">
+        </div>
     </div>
 
     <h1 id="title">Members</h1>

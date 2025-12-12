@@ -8,9 +8,6 @@
 <body>
     <?php
     $conn=mysqli_connect("localhost","root","","project database");
-
-   
-  
   ?>
 </body>
 </html>

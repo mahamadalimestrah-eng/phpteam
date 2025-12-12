@@ -14,10 +14,10 @@ const myswitch = document.getElementById("mySwitch");
 new Chart(gainChart, {
     type: 'line', // or 'bar'
     data: {
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],  // months
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun","July","August","September","October","November","December"],  // months
         datasets: [{
             label: "Gym Gains ($)",
-            data: [<?php echo $gain;?>, <?php echo $gain-10;?>,<?php echo $gain-20;?>, <?php echo $gain-30;?>, <?php echo $gain-40;?>, <?php echo $gain-50;?>],  // profits per month
+            data: [100, 200 , 300 , 400 , 500 , 600 , 700 ,800 ,900 , 1000 , 1100 , 1200],  // profits per month
             borderWidth: 3,
             tension: 0.3,
         }]

@@ -3,29 +3,32 @@ session_start();
 $message="";
 function NewPassword($type){
     include 'connect.php';
+    $message="";
     if(isset($_POST["username"]) && isset($_POST["newpassword"])){
         $username=$_POST['username'];
         $newpassword=$_POST["newpassword"];
-    $query="UPDATE $type
+        $query1="SELECT * FROM $type WHERE username='$username'";
+        $sql=mysqli_query($conn,$query1);
+       if(mysqli_fetch_assoc($sql)){
+             $query="UPDATE $type
             SET password='$newpassword'
             WHERE username='$username'
             ";
-  return mysqli_query($conn,$query);
+            mysqli_query($conn,$query);
+           return "<p style='color:green;'>The password is updated</p>";
+            }else{
+               return "<p style='color:red;'>Invalid username</p>";
+            }
+        }else{
+return "<p style='color:red;'>Field required</p>";
 }
-else{
- return false;
 }
-}
+
 
 if(isset($_GET["type"])){
     $type=$_GET["type"];
 if(isset($_POST["save"])){
-    $update=NewPassword($type);
-    if($update){
-        $message.="your password account is updated";
-    }else{
-        $message.="your password account is not updated";
-    }
+   $message=NewPassword($type);
 }
 }
 ?>
@@ -92,7 +95,7 @@ if(isset($_POST["save"])){
          <label for="new">NewPassword:</label>
          <input type="password" name="newpassword" id="new">
          <button type="submit" name="save">Save</button>
-         <h3><?php echo $message;?></h3>
+         <?php echo $message;?>
     </form>
 
 </body>

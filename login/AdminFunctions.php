@@ -1,91 +1,129 @@
 <?php
 function Search($type,$condition){
+    if($type === ''){
+        return "<p style='color:red;text-align:center;'>Please Select Section</p>";
+    }
+
     include 'connect.php';
-    $query="SELECT * FROM $type $condition";
+
+    $query="SELECT t.*,a.username 
+            FROM admin a
+            JOIN $type t ON a.Admin_id = t.Admin_id
+            $condition";
+
     $sql=mysqli_query($conn,$query);
-    if($row=mysqli_fetch_assoc($sql)){
+
+    if(mysqli_num_rows($sql)== 0){
+        return "<p style='color:red;text-align:center;'>No result Found</p>";
+    }
+
+    $output = "";
+
+    while($row = mysqli_fetch_assoc($sql)){
+
         if($type=='member'){
-        return "<tr>
-             <td>fname</td>
-             <td>lname</td>
-             <td>age</td>
-             <td>gender</td>
-             <td>weight</td>
-             <td>height</td>
-             <td>locknb</td>
-             <td>phonenb</td> 
-             </tr>
-             <tr>
-             <td>{$row['fname']}</td>
-             <td>{$row['lname']}</td>
-             <td>{$row['age']}</td>
-             <td>{$row['gender']}</td>
-             <td>{$row['weight']}</td>
-             <td>{$row['height']}</td>
-             <td>{$row['locknb']}</td>
-             <td>{$row['phonenb']}</td>
-             </tr>
-             ";
-        }else if($type=='coach'){
-            return "<tr>
-             <td>fname</td>
-             <td>lname</td>
-             <td>age</td>
-             <td>gender</td>
-             <td>rate</td>
-             <td>salary</td>
-             <td>experience</td>
-             <td>phonenb</td>
-             <td>lock nb</td>
-             <td>trianing days</td> 
-             </tr>
-             <tr>
-             <td>{$row['fname']}</td>
-             <td>{$row['lname']}</td>
-             <td>{$row['age']}</td>
-             <td>{$row['gender']}</td>
-             <td>{$row['rate']}</td>
-             <td>{$row['salary']}</td>
-             <td>{$row['experience']}</td>
-             <td>{$row['phone nb']}</td>
-             <td>{$row['lock nb']}</td>
-             <td>{$row['training days']}</td>
-             </tr>
-             ";
-        }else if($type=='product'){
-            return "<tr>
-             <td>type</td>
-             <td>price</td>
-             <td>quantity</td> 
-             </tr>
-             <tr>
-             <td>{$row['type']}</td>
-             <td>{$row['price']}</td>
-             <td>{$row['quantity']}</td>
-             </tr>
-             ";
-        }else if($type=='section'){
-             return "<tr>
-             <td>section type</td>
-             <td>section price</td>
-             <td>course type</td>
-             <td>session time</td>
-             <td>session date</td> 
-             </tr>
-             <tr>
-             <td>{$row['sec type']}</td>
-             <td>{$row['sec price']}</td>
-             <td>{$row['course type']}</td>
-             <td>{$row['session time']}</td>
-             <td>{$row['session date']}</td>
-             </tr>
-             ";
-        } 
-        else{
-            return "<tr style='color:red;'>No result Founded</tr>";
+            $output .= "
+            <tr>
+                <td>fname</td>
+                <td>lname</td>
+                <td>age</td>
+                <td>gender</td>
+                <td>weight</td>
+                <td>height</td>
+                <td>locknb</td>
+                <td>phonenb</td>
+            </tr>  
+            <tr>
+                <td>{$row['fname']}</td>
+                <td>{$row['lname']}</td>
+                <td>{$row['age']}</td>
+                <td>{$row['gender']}</td>
+                <td>{$row['weight']}</td>
+                <td>{$row['height']}</td>
+                <td>{$row['locknb']}</td>
+                <td>{$row['phonenb']}</td>
+            </tr>";
+        }
+        else if($type=='coach'){
+            $output .= "
+            <tr>
+                <td>fname</td>
+                <td>lname</td>
+                <td>age</td>
+                <td>gender</td>
+                <td>rate</td>
+                <td>salary</td>
+                <td>experience</td>
+                <td>phonenb</td>
+                <td>locknb</td>
+                <td>trainingdays</td>
+            </tr>
+            <tr>
+                <td>{$row['fname']}</td>
+                <td>{$row['lname']}</td>
+                <td>{$row['age']}</td>
+                <td>{$row['gender']}</td>
+                <td>{$row['rate']}</td>
+                <td>{$row['salary']}</td>
+                <td>{$row['experience']}</td>
+                <td>{$row['phonenb']}</td>
+                <td>{$row['locknb']}</td>
+                <td>{$row['trainingdays']}</td>
+            </tr>";
+        }
+        else if($type=='product'){
+            $output .= "
+            <tr>
+                <td>type</td>
+                <td>price</td>
+                <td>quantity</td>
+            </tr>
+            <tr>
+                <td>{$row['type']}</td>
+                <td>{$row['price']}</td>
+                <td>{$row['quantity']}</td>
+            </tr>";
+        }
+        else if($type=='section'){
+            $output .= "
+            <tr>
+                <td>sectype</td>
+                <td>secprice</td>
+                <td>coursetype</td>
+                <td>sessiontime</td>
+                <td>sessiondate</td>
+            </tr>
+            <tr>
+                <td>{$row['sectype']}</td>
+                <td>{$row['secprice']}</td>
+                <td>{$row['coursetype']}</td>
+                <td>{$row['sessiontime']}</td>
+                <td>{$row['sessiondate']}</td>
+            </tr>";
         }
     }
+
+    return $output;
 }
+function insert($type, $condition){
+    if($type === ''){
+        echo "<script>alert('Table name is empty');</script>";
+        return;
+    }
+
+    include 'connect.php';
+
+    $query = "INSERT INTO $type $condition";
+    $result = mysqli_query($conn, $query);
+
+    if(!$result){
+        die("<pre>INSERT ERROR:\n" . mysqli_error($conn) . "\n\n$query</pre>");
+    } else {
+        echo "<script>alert('Inserted successfully into $type');</script>";
+    }
+}
+
+
 
 
 

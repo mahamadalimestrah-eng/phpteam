@@ -1,6 +1,5 @@
-<script>  
-const myswitch = document.getElementById("mySwitch");
-    const addmembers = document.getElementById("addmember");
+   <script>
+   const addmembers = document.getElementById("addmember");
     const addcoachs = document.getElementById("addcoach");
     const addproducts = document.getElementById("addproduct");
     const addsections = document.getElementById("addsection");
@@ -9,45 +8,67 @@ const myswitch = document.getElementById("mySwitch");
     const main=document.getElementById("main");
     const addbutton=document.getElementById("addbutton");   
     const searchinput=document.getElementById("searchinput");
-    let currentSection = "dashboard";
-    const gainChart = document.getElementById('gymGainsChart');
-new Chart(gainChart, {
-    type: 'line', // or 'bar'
-    data: {
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun","July","August","September","October","November","December"],  // months
-        datasets: [{
-            label: "Gym Gains ($)",
-            data: [100, 200 , 300 , 400 , 500 , 600 , 700 ,800 ,900 , 1000 , 1100 , 1200],  // profits per month
-            borderWidth: 3,
-            tension: 0.3,
-        }]
-    },
-    options: {
-        responsive: true,
-        scales: {
-            y: {
-                beginAtZero: true
-            }
+    const currentsection=document.getElementById("currentSection");
+  let currentSection = "<?php echo $currentSection; ?>";
+const gainChart = document.getElementById('gymGainsChart');
+
+if (gainChart) {
+    new Chart(gainChart, {
+        type: 'line',
+        data: {
+            labels: ["Jan","Feb","Mar","Apr","May","Jun","July","August","September","October","November","December"],
+            datasets: [{
+                label: "Gym Gains ($)",
+                data: [100,200,300,400,500,600,700,800,900,1000,1100,1200],
+                borderWidth: 3,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
         }
-    }
-});
-function openSection(sec){
+    });
+}
+
+function openSection(sec) {
     currentSection = sec;
-    document.getElementById("title").innerText = sec.charAt(0).toUpperCase() + sec.slice(1);
-    searchinput.placeholder="Search For "+sec.charAt(0).toUpperCase()+ sec.slice(1)+"...";
-    searchinput.name=sec;
-    if(currentSection=="dashboard"){
-       addbutton.style.display = "none";
-       dashboard.style.display="flex";
-       searchinput.placeholder="Search In Dashboard...";
-       searchinput.name="dashboard";
-       gainChart.style.display="flex";
-    }else{
-      addbutton.style.display = "flex";
-      dashboard.style.display = "none";
-      gainChart.style.display="none";
+
+    document.getElementById("title").innerText =
+        sec.charAt(0).toUpperCase() + sec.slice(1);
+
+    if (searchinput) {
+        searchinput.placeholder =
+            "Search For " + sec.charAt(0).toUpperCase() + sec.slice(1) + "...";
+    }
+
+    if (currentsection) {
+        currentsection.value = sec;
+    }
+
+    // Hide all section tables
+    const sectionTables = ['membersSection','coachesSection','productsSection','sectionSection'];
+   for(var i=0;i<sectionTables.length;i++){
+        const el = document.getElementById(sectionTables[i]);
+        if(el) el.style.display = 'none';
+   }
+    // Show current section
+    if(sec === 'members') document.getElementById('membersSection').style.display = 'flex';
+    else if(sec === 'coaches') document.getElementById('coachesSection').style.display = 'flex';
+    else if(sec === 'products') document.getElementById('productsSection').style.display = 'flex';
+    else if(sec === 'section') document.getElementById('sectionSection').style.display = 'flex';
+
+    // Dashboard handling
+    if(sec === 'dashboard'){
+        addbutton.style.display = "none";
+        dashboard.style.display = "flex";
+    } else {
+        addbutton.style.display = "flex";
+        dashboard.style.display = "none";
     }
 }
+
+
 function openModal(){
      if(currentSection=="members"){
         main.style.flex = "1";
@@ -82,27 +103,4 @@ function closeModal(){
     document.getElementById("addsection").style.display = "none";
     document.getElementById("logout").style.display = "none";
 }
-myswitch.addEventListener("change",toggle);
-function toggle(){
-    const sidebar = document.getElementById("sidebar");
-    const main = document.getElementById("main");
-    const titledashboard=document.getElementById("titledashboard");
-    if(myswitch.checked){
-        document.body.style.background = "gold";
-        sidebar.style.background = "#f7c843";  
-        main.style.background = "gold";        
-        document.body.style.color = "white";
-        titledashboard.style.backgroundColor="#f7c843";
-        titledashboard.style.color="black";  
-    } else {
-        document.body.style.background = "#111";
-        sidebar.style.background = "#000";     
-        main.style.background = "#111";        
-        document.body.style.color = "white";
-          titledashboard.style.backgroundColor="black";
-        titledashboard.style.color="gold";
-    }
-    
-}
-  
 </script>

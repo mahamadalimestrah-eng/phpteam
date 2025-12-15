@@ -184,8 +184,7 @@
         color:#fff;
         margin-top: 10px;
     }
-    .modal-btn {
-        width:100%; 
+    .modal-btn { 
         padding:10px; 
         border-radius:8px; 
         background:#f7c843; 
@@ -194,8 +193,16 @@
         cursor:pointer;
         font-weight:bold;
         margin-top:10px;
-        display: none;
+        display: none;       /* hide by default */
+        width: 180px;
+        margin-bottom: 15px
     }
+    #addbutton {
+    display: none;
+    width: 180px;
+    margin-bottom: 15px;
+}
+
     .close{
         display: flex;
         justify-content: space-between;
@@ -218,3 +225,4 @@
     ::-webkit-scrollbar-thumb:hover {
         background: #ffdd55;
     }
+    .modal-show { display: flex !important; }

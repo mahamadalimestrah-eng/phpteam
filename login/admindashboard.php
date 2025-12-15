@@ -21,7 +21,13 @@ $membersResult='';
 $coachesResult='';
 $productsResult='';
 $sectionResult='';
-// Preload all sections
+
+// ===== FIX: Load products and sections automatically on page load =====
+$productsResult = displayall('product', $adminid);
+$sectionResult = displayall('section', $adminid);
+$membersResult = displayall('member', $adminid);
+$coachesResult = displayall('coach', $adminid);
+// =====================================================================
 
 // Handle search
 $result = '';
@@ -31,18 +37,26 @@ if(isset($_POST["searchbtn"])){
         case 'members':
             if($where !== '') $condition .= " AND t.fname LIKE '%$where%'";
             $membersResult = Search('member', $condition);
+                header("Location: ".$_SERVER['PHP_SELF']);
+                exit();
             break;
         case 'coaches':
             if($where !== '') $condition .= " AND t.fname LIKE '%$where%'";
              $coachesResult = Search('coach', $condition);
+                 header("Location: ".$_SERVER['PHP_SELF']);
+                 exit();
             break;
         case 'products':
             if($where !== '') $condition .= " AND t.type LIKE '%$where%'";
             $productsResult = Search('product',$condition);
+                header("Location: ".$_SERVER['PHP_SELF']);
+                exit();
             break;
         case 'section':
             if($where !== '') $condition .= " AND t.sectype LIKE '%$where%'";
            $sectionResult = Search('section', $condition);
+               header("Location: ".$_SERVER['PHP_SELF']);
+               exit();
             break;
     }
 }
@@ -82,9 +96,11 @@ if(isset($_POST["save"]) && $currentSection === 'members'){
       $condition = "(fname, lname, age, gender, cid, sub_date, end_date, section_id, Admin_id, weight, height, locknb, phonenb) VALUES('$memberfname','$memberlname',$memberage,'$membergender',$coachid,'$membersubdate','$memberenddate',$secid,$adminid,$memberweight,$memberheight,$memberlock,'$memberphone')";
 
         insert('member', $condition);
-        // Refresh members table after insert
+         header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
     }
 }
+
 if(isset($_POST["save"]) && $currentSection === 'coaches'){
     $coachfname = trim($_POST['coachfname'] ?? ''); 
     $coachlname = trim($_POST['coachlname'] ?? ''); 
@@ -97,7 +113,7 @@ if(isset($_POST["save"]) && $currentSection === 'coaches'){
     $coachphone = trim($_POST['coachphone'] ?? ''); 
     $coachlock = trim($_POST['coachlock'] ?? ''); 
     $coachlimitnb = trim($_POST['coachlimitnb'] ?? ''); 
-    $coahUsername = trim($_POST['coachusername'] ?? ''); 
+    $coachUsername = trim($_POST['coachusername'] ?? ''); 
     $coachPassword = trim($_POST['coachpassword'] ?? '');
      $secid=null;
     $sectionquery="SELECT section_id FROM section WHERE sectype='$coachsection'";
@@ -105,16 +121,88 @@ if(isset($_POST["save"]) && $currentSection === 'coaches'){
     if($row6=mysqli_fetch_assoc($secidresult)){
         $secid=$row6["section_id"];
     }
-$checkcoachQuery = "SELECT * FROM coach WHERE locknb='$coachlock' AND Admin_id='$adminid'"; 
+    $checkcoachQuery = "SELECT * FROM coach WHERE locknb='$coachlock' AND Admin_id='$adminid'"; 
     $checkcoachlockResult = mysqli_query($conn, $checkcoachQuery); 
+    $checkusername = "SELECT * FROM coach WHERE username='$coachUsername' AND Admin_id='$adminid'";
+    $checkusernameresult = mysqli_query($conn,$checkusername);
     if(mysqli_num_rows($checkcoachlockResult) > 0){ 
-        echo "<script>alert('Locker # $memberlock is already taken. Please choose another locker.');</script>"; 
-    } else { 
-      $condition = "(Admin_id, fname, lname, age, gender, salary, section_id, experience, trainingdays, phonenb, locknb, limitnb,username,password) VALUES($adminid,'$coachfname',$coachlname,'$coachage','$coachgender',$coachsalary,$secid,'$experince','$trainingdays','$coachphone',$coachlock,$coachlimitnb,'$coahUsername','$coachPassword')";
+        echo "<script>alert('Locker # $coachlock is already taken. Please choose another locker.');</script>"; 
+    }
+    else if(mysqli_num_rows($checkusernameresult)>0){
+         echo "<script>alert('Username $coachUsername is already taken. Please choose another username.');</script>"; 
+    }
+    else { 
+      $condition = "(Admin_id, fname, lname, age, gender, salary, section_id, experience, trainingdays, phonenb, locknb, limitnb,username,password) VALUES($adminid,'$coachfname','$coachlname','$coachage','$coachgender',$coachsalary,$secid,'$experince','$trainingdays','$coachphone',$coachlock,$coachlimitnb,'$coachUsername','$coachPassword')";
 
         insert('coach', $condition);
-        // Refresh members table after insert
+         header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
     }
+}
+
+if(isset($_POST["save"]) && $currentSection === 'products'){
+    $producttype     = trim($_POST['producttype'] ?? '');
+    $productprice    = trim($_POST['productprice'] ?? '');
+    $productquantity = trim($_POST['productquantity'] ?? '');
+
+    // IMAGE
+    $insertimage = $_FILES["productimg"]["tmp_name"];
+    $image_name  = $_FILES["productimg"]["name"];
+
+    $folder = "gymimage/" . $image_name;
+    move_uploaded_file($insertimage, $folder);
+
+    $condition = "(Admin_id, type, price, quantity, product_img)
+                  VALUES ($adminid, '$producttype', $productprice, $productquantity, '$image_name')";
+
+    insert('product', $condition);
+     header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
+}
+if(isset($_POST["save"]) && $currentSection === 'sections'){
+    $sectiontype     = trim($_POST['sectype'] ?? '');
+    $sectionprice    = trim($_POST['secprice'] ?? '');
+    $sectioncourse = trim($_POST['seccourse'] ?? '');
+    $sessionday = trim($_POST['sessiontime'] ?? '');
+    $sessiontime  = trim($_POST['sessionday'] ?? '');
+
+    $condition = "(Admin_id, sectype, secprice, coursetype, sessiontime,sessiondate)
+                  VALUES ($adminid, '$sectiontype', $sectionprice,'$sectioncourse', '$sessiontime', '$sessionday')";
+
+    insert('section', $condition);
+     header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
+}
+if(isset($_POST["delete"])){
+    switch($currentSection){
+    case 'members':
+        $result=$_POST["delete"];
+        $condition = "mid='$result'";
+        delete('member',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+        break;
+    case 'coaches':
+        $result=$_POST["delete"];
+        $condition = "cid='$result'";
+        delete('coach',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+        break;
+    case 'products':
+        $result=$_POST["delete"];
+        $condition = "product_id='$result'";
+        delete('product',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+        break;
+}
+}
+if(isset($_POST["sell"])){
+    $id = $_POST["sell"];
+    sell($id);
+      header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
 }
 ?>
 <!DOCTYPE html>
@@ -239,20 +327,47 @@ window.addEventListener('DOMContentLoaded', function() {
 <canvas id="gymGainsChart" style="width:100%; max-width:600px;height:200px"></canvas>
 </div>
 
-<div id="membersSection" style="display:none">
-    <table class="datatable"><?php echo $result && $currentSection==='members' ? $result : $membersResult; ?></table>
+<div id="membersSection">
+    <div class="info">
+    <h3>Fname</h3>
+    <h3>Lname</h3>
+    <h3>Age</h3>
+    <h3>Gender</h3>
+    <h3>sub-date</h3>
+    <h3>end-date</h3>
+    <h3>Weight</h3>
+    <h3>Height</h3>
+    <h3>Locknb #</h3>
+    <h3>Phonenb</h3>
+    <h3>Delete</h3>
+    <h3>Edit</h3>
+    </div>
+    <?php echo $result && $currentSection==='members' ? $result : $membersResult; ?>
 </div>
 
 <div id="coachesSection" style="display:none">
-    <table class="datatable"><?php echo $result && $currentSection==='coaches' ? $result : $coachesResult; ?></table>
+        <div class="info">
+    <h3>Fname</h3>
+    <h3>Lname</h3>
+    <h3>Age</h3>
+    <h3>Gender</h3>
+    <h3>Rate</h3>
+    <h3>Experience</h3>
+    <h3>Phonenb</h3>
+    <h3>Locknb #</h3>
+    <h3>Trianingdays</h3>
+     <h3>Delete</h3>
+    <h3>Edit</h3>
+    </div>
+    <?php echo $result && $currentSection==='coaches' ? $result : $coachesResult; ?>
 </div>
 
 <div id="productsSection" style="display:none">
-    <table class="datatable"><?php echo $result && $currentSection==='products' ? $result : $productsResult; ?></table>
+    <?php echo $result && $currentSection==='products' ? $result : $productsResult; ?>
 </div>
 
 <div id="sectionSection" style="display:none">
-    <table class="datatable"><?php echo $result && $currentSection==='section' ? $result : $sectionResult; ?></table>
+    <?php echo $result && $currentSection==='section' ? $result : $sectionResult; ?>
 </div>
 <!-- Add Member Modal -->
 <div id="addmember">
@@ -309,6 +424,7 @@ window.addEventListener('DOMContentLoaded', function() {
         <i class="fa-solid fa-xmark" onclick="closeModal()"></i>
         </div>
         <form action="" method="post">
+        <input type="hidden" name="currentSection" value="coaches">
         <input type="text" class="in" name="coachfname" id="f1" placeholder="Fname">
         <input type="text" class="in" id="f2" name="coachlname" placeholder="Lname">
         <input type="number" class="in" id="f3" name="coachage" placeholder="Age">
@@ -323,12 +439,13 @@ window.addEventListener('DOMContentLoaded', function() {
         </select>
         <input type="number" class="in" name="coachsalary" placeholder="Salary">
         <input type="text" class="in" name="traningdays" placeholder="Trainingdays">
+        <input type="text" class="in" name="experience" placeholder="Experience">
         <input type="number" class="in" name="coachlock" placeholder="Locker #">
         <input type="text" class="in" name="coachphone" placeholder="Phone">
         <input type="number" class="in" name="coachlimitnb" placeholder="Limitnb">
         <input type="text" class="in" name="coachusername" placeholder="Username">
         <input type="text" class="in" name="coachpassword" placeholder="Password">
-        <button type="submit" name="save" class="modal-href" onclick="closeModal()">Save</button>
+        <button type="submit" name="save" class="modal-href">Save</button>
         </form>
     </div>
 </div>
@@ -338,13 +455,14 @@ window.addEventListener('DOMContentLoaded', function() {
         <h2 id="modalTitle3"></h2>
         <i class="fa-solid fa-xmark" onclick="closeModal()"></i>
         </div>
-        <form action="" method="post">
-        <input class="in" id="f1" placeholder="Type">
-        <input class="in" placeholder="Price">
-        <input class="in" placeholder="quantity">
-        <input class="in" type="file" name="img" placeholder="Select image about the product">
+        <form action="" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="currentSection" value="products">
+        <input type="text" name="producttype" class="in" id="f1" placeholder="Type" required>
+        <input type="number" name="productprice" class="in" placeholder="Price" required>
+        <input type="number" name="productquantity" class="in" placeholder="quantity" required>
+        <input class="in" type="file" name="productimg" placeholder="Select image about the product" required>
+        <button type="submit" class="modal-href" name="save" >Save</button>
         </form>
-        <button class="modal-href" onclick="closeModal()">Save</button>
     </div>
 </div>
 <div id="addsection">
@@ -354,13 +472,14 @@ window.addEventListener('DOMContentLoaded', function() {
         <i class="fa-solid fa-xmark" onclick="closeModal()"></i>
         </div>
         <form action="" method="post">
-        <input class="in" type="text" name="type" placeholder="sec Type">
-        <input class="in" type="text" name="type" placeholder="sec price">
-        <input class="in" type="text" name="type" placeholder="course type">
-        <input class="in" type="time" name="sessiontime" placeholder="sessiontime">
-        <input class="in" type="date" name="sessiondate" placeholder="sessiondate">
+        <input type="hidden" name="currentSection" value="sections">
+        <input class="in" type="text" name="sectype" placeholder="sec Type">
+        <input class="in" type="number" name="secprice" placeholder="sec price">
+        <input class="in" type="text" name="seccourse" placeholder="course type">
+        <input class="in" type="text" name="sessiontime" placeholder="sessiontime">
+        <input class="in" type="text" name="sessionday" placeholder="sessiondate">
+        <button type="submit" class="modal-href" name="save">Save</button>
         </form>
-        <button class="modal-href" onclick="closeModal()">Save</button>
     </div>
 </div>
 <div id="logout">

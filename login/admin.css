@@ -139,6 +139,189 @@
         justify-content:center; 
         align-items:center;
     }
+#membersSection {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap; /* stack member rows vertically */
+    gap: 10px;
+    background: #111;
+    border-radius: 10px;
+    padding: 10px;
+    color: white;
+}
+.deletebtn{
+background-color:red;
+border:0;
+border-radius:5px;
+padding: 5px;
+cursor: pointer;
+}
+.editbtn{
+    background-color:gray;
+border:0;
+border-radius:5px;
+padding: 5px;
+cursor: pointer;
+}
+.memberdisplay {
+    display: flex;
+    flex-direction: row;       /* horizontal layout for member info */
+    justify-content: space-between; /* spread fields evenly */
+    background-color: gold;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    font-size: 14px;
+}
+.info{
+    display: flex;
+    flex-direction: row;       /* horizontal layout for member info */
+    justify-content: space-between;
+       font-size: 14px;
+}
+.memberdisplay h3 {
+    color: black; /* space between fields */
+    font-weight: normal;
+}
+    #coachesSection{
+         display: flex;
+         flex-direction: column;
+         flex-wrap: wrap; /* stack member rows vertically */
+         gap: 10px;
+         background: #111;
+         border-radius: 10px;
+         padding: 10px;
+         color: white;
+    }
+    
+.coachdisplay {
+    display: flex;
+    flex-direction: row;       /* horizontal layout for member info */
+    justify-content: space-between; /* spread fields evenly */
+    background-color: gold;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    font-size: 14px;
+}
+.coachdisplay h3{
+     color: black; /* space between fields */
+    font-weight: normal;
+}
+   #productsSection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #111;
+    border-radius: 10px;
+    padding: 20px;
+    justify-content: center;
+}
+
+#productsSection .product-item {
+    background-color: #fff;
+    border-radius: 8px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    color: #000;
+}
+
+#productsSection .product-item:hover {
+    transform: translateY(-5px);
+}
+
+#productsSection img {
+    width: 100%;
+    height: 150px;
+
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+#productsSection input[type="number"] {
+    width: 80px;
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+/* buttons container */
+#productsSection .product-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* common button style */
+#productsSection .product-actions button {
+    flex: 1;
+    padding: 8px 0;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Sell */
+#productsSection .product-actions button[name="sell"] {
+    background: gold;
+    color: #111;
+}
+
+/* Edit */
+#productsSection .product-actions .edit {
+    background: #555;
+    color: white;
+}
+
+/* Delete */
+#productsSection .product-actions .delete {
+    background: red;
+    color: white;
+}
+
+/* hover */
+#productsSection .product-actions button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+#sectionSection{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #111;
+    border-radius: 10px;
+    justify-content: center;
+    padding: 10px;
+}
+#sectionSection .section-item{
+      background-color: #fff;
+    border-radius: 8px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    color: #000;
+}
+#sectionSection .section-item:hover{
+ transform: translateY(-5px);
+}
        #logout {
         position:fixed; 
         inset: 0;

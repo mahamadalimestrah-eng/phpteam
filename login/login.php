@@ -7,7 +7,7 @@ if(isset($_POST['login'])){
     $name = $_POST['adminpanel'];
 $pass = $_POST['adminpassword'];
 $sql = "SELECT * FROM admin WHERE username='$name' AND password='$pass'";
-$redirect="testadmindashboard.php";
+$redirect="admindashboard.php";
 
   }
  else if(isset($_POST['coachpanel']) && isset($_POST["coachpassword"])){

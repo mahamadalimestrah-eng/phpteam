@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 09, 2025 at 12:52 PM
+-- Generation Time: Dec 15, 2025 at 03:46 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -53,26 +53,26 @@ CREATE TABLE `coach` (
   `fname` varchar(50) NOT NULL,
   `lname` varchar(50) NOT NULL,
   `age` int(11) NOT NULL,
-  `rate` varchar(100) NOT NULL,
+  `rate` decimal(2,1) DEFAULT NULL COMMENT 'Coach rating from 0.0 to 5.0 stars',
   `gender` varchar(50) NOT NULL,
   `salary` int(11) NOT NULL,
   `section_id` int(50) NOT NULL,
   `experience` varchar(50) NOT NULL,
-  `training days` varchar(100) NOT NULL,
-  `phone nb` int(11) NOT NULL,
-  `lock nb` int(11) NOT NULL,
-  `linit nb` int(11) NOT NULL,
+  `trainingdays` varchar(100) NOT NULL,
+  `phonenb` int(11) NOT NULL,
+  `locknb` int(11) NOT NULL,
+  `limitnb` int(11) NOT NULL,
   `username` varchar(100) NOT NULL,
   `password` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ;
 
 --
 -- Dumping data for table `coach`
 --
 
-INSERT INTO `coach` (`cid`, `Admin_id`, `fname`, `lname`, `age`, `rate`, `gender`, `salary`, `section_id`, `experience`, `training days`, `phone nb`, `lock nb`, `linit nb`, `username`, `password`) VALUES
-(1, 1, 'ali', 'abdo', 28, 'VERYGOOD', 'male', 500, 3, 'verygood', 'from monday to thursday', 71548339, 1, 10, 'ALi', 'ALi1997'),
-(2, 2, 'hassan', 'abdo', 64, 'excellennt', 'male', 300, 3, 'verygood', 'tuesday and friday', 3869846, 2, 5, 'Hassan', 'Hassan1964');
+INSERT INTO `coach` (`cid`, `Admin_id`, `fname`, `lname`, `age`, `rate`, `gender`, `salary`, `section_id`, `experience`, `trainingdays`, `phonenb`, `locknb`, `limitnb`, `username`, `password`) VALUES
+(2, 2, 'hassan', 'abdo', 64, 5.0, 'male', 300, 3, 'verygood', 'tuesday and friday', 3869846, 2, 5, 'Hassan', 'Hassan1964'),
+(3, 1, 'hassan', 'abdo', 18, 3.0, 'Male', 400, 1, '', 'monday and tuseday', 81627527, 10, 10, 'Hassan', 'hassan1964');
 
 -- --------------------------------------------------------
 
@@ -87,20 +87,22 @@ CREATE TABLE `member` (
   `gender` varchar(50) NOT NULL,
   `mid` int(11) NOT NULL,
   `cid` int(11) DEFAULT NULL,
-  `subid` int(11) NOT NULL,
+  `sub_date` date NOT NULL,
+  `end_date` date NOT NULL,
+  `section_id` int(11) NOT NULL,
   `Admin_id` int(11) NOT NULL,
   `weight` double NOT NULL,
   `height` int(11) NOT NULL,
   `locknb` int(11) NOT NULL,
-  `phonenb` int(20) NOT NULL
+  `phonenb` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `member`
 --
 
-INSERT INTO `member` (`fname`, `lname`, `age`, `gender`, `mid`, `cid`, `subid`, `Admin_id`, `weight`, `height`, `locknb`, `phonenb`) VALUES
-('wiaam', 'abdo', 19, 'male', 5, 1, 1, 1, 70, 160, 1, 70570751);
+INSERT INTO `member` (`fname`, `lname`, `age`, `gender`, `mid`, `cid`, `sub_date`, `end_date`, `section_id`, `Admin_id`, `weight`, `height`, `locknb`, `phonenb`) VALUES
+('wiaam', 'abdo', 19, 'Male', 2, 2, '2025-12-15', '2026-01-15', 1, 1, 71, 165, 2, '70579751');
 
 -- --------------------------------------------------------
 
@@ -116,6 +118,24 @@ CREATE TABLE `product` (
   `quantity` int(11) NOT NULL,
   `product_img` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `product`
+--
+
+INSERT INTO `product` (`product_id`, `Admin_id`, `type`, `price`, `quantity`, `product_img`) VALUES
+(1, 1, 'protein', 100, 0, 'protein.png'),
+(2, 1, 'creatine', 200, 17, 'creatine.png'),
+(3, 1, 'proteinpower', 30, 2, 'proteinpower.jpg'),
+(4, 1, 'WheyProtein', 85, 10, 'wheyprotein.jpg'),
+(5, 1, 'MuscleTech', 15, 5, 'musqcletech.jpg'),
+(6, 1, 'Creatine Biotech', 30, 15, 'creatine biotech.jpg'),
+(7, 1, 'Himalaya', 25, 7, 'himalaya.jpg'),
+(8, 1, 'Collagen Quamtrax', 27, 30, 'collagenquamtrax.jpg'),
+(9, 1, 'Ultra Albion Magnesium Glycinate', 35, 10, 'ultraalbion.jpg'),
+(10, 1, 'LiteBar', 3, 50, 'LiteBar.jpg'),
+(11, 1, 'FitBar', 3, 100, 'FitBar.jpg'),
+(12, 1, 'HandPaws', 20, 10, 'HandPaws.png');
 
 -- --------------------------------------------------------
 
@@ -139,39 +159,23 @@ CREATE TABLE `sales` (
 
 CREATE TABLE `section` (
   `section_id` int(11) NOT NULL,
-  `sec type` varchar(50) NOT NULL,
-  `sec price` double NOT NULL,
-  `course type` varchar(50) NOT NULL,
-  `session time` time NOT NULL,
-  `session date` varchar(50) NOT NULL
+  `Admin_id` int(11) NOT NULL,
+  `sectype` varchar(50) NOT NULL,
+  `secprice` double NOT NULL,
+  `coursetype` varchar(50) NOT NULL,
+  `sessiontime` varchar(30) NOT NULL,
+  `sessiondate` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `section`
 --
 
-INSERT INTO `section` (`section_id`, `sec type`, `sec price`, `course type`, `session time`, `session date`) VALUES
-(3, 'karate', 100, 'strength', '02:00:00', 'tuesday');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `subscription`
---
-
-CREATE TABLE `subscription` (
-  `subid` int(11) NOT NULL,
-  `section_id` int(11) NOT NULL,
-  `sub date` date NOT NULL,
-  `end date` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `subscription`
---
-
-INSERT INTO `subscription` (`subid`, `section_id`, `sub date`, `end date`) VALUES
-(1, 3, '2025-12-03', '2026-01-03');
+INSERT INTO `section` (`section_id`, `Admin_id`, `sectype`, `secprice`, `coursetype`, `sessiontime`, `sessiondate`) VALUES
+(1, 1, 'gym', 20, 'removefat', 'from monday to friday', '2:00:00'),
+(2, 1, 'karate', 50, 'strength', 'tuesday', '2:00:00'),
+(3, 1, 'Kickboxing', 30, 'strength', 'Wenesday and Thursday', '1:30:00'),
+(4, 1, 'Taekwondo', 50, 'Advanced Taekwondo', 'Friday', '2:00:00');
 
 --
 -- Indexes for dumped tables
@@ -198,8 +202,8 @@ ALTER TABLE `coach`
 ALTER TABLE `member`
   ADD PRIMARY KEY (`mid`),
   ADD KEY `cid` (`cid`),
-  ADD KEY `subid` (`subid`),
-  ADD KEY `Admin_id` (`Admin_id`);
+  ADD KEY `Admin_id` (`Admin_id`),
+  ADD KEY `section_id` (`section_id`);
 
 --
 -- Indexes for table `product`
@@ -220,14 +224,8 @@ ALTER TABLE `sales`
 -- Indexes for table `section`
 --
 ALTER TABLE `section`
-  ADD PRIMARY KEY (`section_id`);
-
---
--- Indexes for table `subscription`
---
-ALTER TABLE `subscription`
-  ADD PRIMARY KEY (`subid`),
-  ADD KEY `section_id` (`section_id`);
+  ADD PRIMARY KEY (`section_id`),
+  ADD KEY `Admin_id` (`Admin_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -243,19 +241,19 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `coach`
 --
 ALTER TABLE `coach`
-  MODIFY `cid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `cid` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `member`
 --
 ALTER TABLE `member`
-  MODIFY `mid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `mid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
-  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `sales`
@@ -267,13 +265,7 @@ ALTER TABLE `sales`
 -- AUTO_INCREMENT for table `section`
 --
 ALTER TABLE `section`
-  MODIFY `section_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `subscription`
---
-ALTER TABLE `subscription`
-  MODIFY `subid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `section_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables
@@ -291,8 +283,8 @@ ALTER TABLE `coach`
 --
 ALTER TABLE `member`
   ADD CONSTRAINT `member_ibfk_2` FOREIGN KEY (`cid`) REFERENCES `coach` (`cid`),
-  ADD CONSTRAINT `member_ibfk_3` FOREIGN KEY (`subid`) REFERENCES `subscription` (`subid`),
-  ADD CONSTRAINT `member_ibfk_4` FOREIGN KEY (`Admin_id`) REFERENCES `admin` (`Admin_id`);
+  ADD CONSTRAINT `member_ibfk_4` FOREIGN KEY (`Admin_id`) REFERENCES `admin` (`Admin_id`),
+  ADD CONSTRAINT `member_ibfk_5` FOREIGN KEY (`section_id`) REFERENCES `section` (`section_id`);
 
 --
 -- Constraints for table `product`
@@ -308,10 +300,10 @@ ALTER TABLE `sales`
   ADD CONSTRAINT `sales_ibfk_2` FOREIGN KEY (`mid`) REFERENCES `member` (`mid`);
 
 --
--- Constraints for table `subscription`
+-- Constraints for table `section`
 --
-ALTER TABLE `subscription`
-  ADD CONSTRAINT `subscription_ibfk_1` FOREIGN KEY (`section_id`) REFERENCES `section` (`section_id`);
+ALTER TABLE `section`
+  ADD CONSTRAINT `section_ibfk_1` FOREIGN KEY (`Admin_id`) REFERENCES `admin` (`Admin_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

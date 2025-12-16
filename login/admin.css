@@ -15,16 +15,27 @@
     }
     #sidebar {
         width:250px; 
-        background:#000; 
+        background-image: url('gymimage/gym.jpg');
+        background-size: cover;        /* Cover the entire sidebar */
+        background-position: center;   /* Center the image */
+        background-repeat: no-repeat;  /* Don't repeat the image */
+        border-right: 1px solid #333;
+        border-radius: 0 20px 20px 0;
         border-right:1px solid #333; 
         padding:20px; 
         display:flex; 
         flex-direction:column; 
-        gap:20px;
+        gap:15px;
     }
     #sidebar h2 {
         font-size:24px; 
         color:#f7c843; 
+        text-align:center; 
+        margin-bottom:15px;
+    }
+    #sidebar p {
+        font-size:18px; 
+        color: #f7c843;
         text-align:center; 
         margin-bottom:15px;
     }
@@ -56,16 +67,11 @@
         align-items: center;
         margin-bottom:20px;
     }
-    #topBar img{
-       width: 50px;
-       height: 50px;
+    #sidebar img{
+       width: 100px;
+       height: 100px;
         border-radius: 50%;
-    }
-    #account{
-        display: flex;
-        align-items: center;
-        justify-content: end;
-        gap: 10px;
+        margin-left: 25%;
     }
     .search {
         padding:10px; 
@@ -149,40 +155,6 @@
     padding: 10px;
     color: white;
 }
-.deletebtn{
-background-color:red;
-border:0;
-border-radius:5px;
-padding: 5px;
-cursor: pointer;
-}
-.editbtn{
-    background-color:gray;
-border:0;
-border-radius:5px;
-padding: 5px;
-cursor: pointer;
-}
-.memberdisplay {
-    display: flex;
-    flex-direction: row;       /* horizontal layout for member info */
-    justify-content: space-between; /* spread fields evenly */
-    background-color: gold;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    font-size: 14px;
-}
-.info{
-    display: flex;
-    flex-direction: row;       /* horizontal layout for member info */
-    justify-content: space-between;
-       font-size: 14px;
-}
-.memberdisplay h3 {
-    color: black; /* space between fields */
-    font-weight: normal;
-}
     #coachesSection{
          display: flex;
          flex-direction: column;
@@ -194,20 +166,31 @@ cursor: pointer;
          color: white;
     }
     
-.coachdisplay {
-    display: flex;
-    flex-direction: row;       /* horizontal layout for member info */
-    justify-content: space-between; /* spread fields evenly */
+#membersSection .info,.memberdisplay,#coachesSection .info,.coachdisplay {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr); /* 11 columns for member fields */
+    gap: 5px;
+    align-items: center;
+}
+
+.memberdisplay h3,.coachdisplay h3 {
+    margin: 0;
+    text-align: center; /* optional */
+    color: black;
+}
+#membersSection .info h3,#coachesSection .info h3{
+    margin: 0;
+    text-align: center; /* optional */
+    color: gold;
+}
+.memberdisplay, .coachdisplay {
     background-color: gold;
-    padding: 10px;
     border-radius: 8px;
+    padding: 10px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     font-size: 14px;
 }
-.coachdisplay h3{
-     color: black; /* space between fields */
-    font-weight: normal;
-}
+
    #productsSection {
     display: flex;
     flex-wrap: wrap;
@@ -219,7 +202,7 @@ cursor: pointer;
 }
 
 #productsSection .product-item {
-    background-color: #fff;
+    background: linear-gradient(to right, rgb(255, 215, 0), rgb(255, 185, 15));
     border-radius: 8px;
     width: 250px;
     text-align: center;
@@ -251,6 +234,8 @@ cursor: pointer;
     border-radius: 5px;
     border: 1px solid #ccc;
     text-align: center;
+    background-color: black;
+    color: white;
 }
 
 /* buttons container */
@@ -263,33 +248,34 @@ cursor: pointer;
 }
 
 /* common button style */
-#productsSection .product-actions button {
-    flex: 1;
+
+/* Sell */
+#productsSection .product-actions button[name="sell"] {
+       flex: 1;
     padding: 8px 0;
     border-radius: 6px;
     border: none;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
-}
-
-/* Sell */
-#productsSection .product-actions button[name="sell"] {
-    background: gold;
-    color: #111;
+    background: black;
+    color: white;
 }
 
 /* Edit */
-#productsSection .product-actions .edit {
-    background: #555;
+.edit ,.delete {
+       flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    background: black;
     color: white;
 }
 
 /* Delete */
-#productsSection .product-actions .delete {
-    background: red;
-    color: white;
-}
 
 /* hover */
 #productsSection .product-actions button:hover {
@@ -307,7 +293,7 @@ cursor: pointer;
     padding: 10px;
 }
 #sectionSection .section-item{
-      background-color: #fff;
+      background: linear-gradient(-45deg,gold,black);
     border-radius: 8px;
     width: 250px;
     text-align: center;
@@ -317,7 +303,7 @@ cursor: pointer;
     flex-direction: column;
     align-items: center;
     padding: 10px;
-    color: #000;
+    color: white;
 }
 #sectionSection .section-item:hover{
  transform: translateY(-5px);
@@ -378,7 +364,7 @@ cursor: pointer;
         margin-top:10px;
         display: none;       /* hide by default */
         width: 180px;
-        margin-bottom: 15px
+        margin-bottom: 15px;
     }
     #addbutton {
     display: none;

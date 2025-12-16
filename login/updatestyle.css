@@ -1,0 +1,94 @@
+/* Body styling */
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Modal container */
+.modalBox {
+    background: #1b1b1b;
+    padding: 25px;
+    border-radius: 12px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Heading */
+.modalBox h2 {
+    color: #f7c843;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Close icon containe
+
+/* Inputs, select, and file inputs */
+.in {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: #fff;
+    box-sizing: border-box;
+    margin-top: 8px;
+}
+
+/* Radio and checkbox wrapper */
+.radio-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+/* Labels */
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+/* Buttons */
+.modal-href {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #f7c843;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.modal-href:hover {
+    background: #ffdd55;
+}
+
+/* Responsive adjustments */
+
+/* Scrollbar for long forms */
+.modalBox::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modalBox::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+.modalBox::-webkit-scrollbar-track {
+    background: #111;
+}

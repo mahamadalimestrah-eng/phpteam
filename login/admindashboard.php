@@ -27,180 +27,25 @@ $productsResult = displayall('product', $adminid);
 $sectionResult = displayall('section', $adminid);
 $membersResult = displayall('member', $adminid);
 $coachesResult = displayall('coach', $adminid);
+$dashboardresult = displaysales($adminid);
+$gainmonth = getMonthlyGain($adminid);
+$gainsByMonth = [];
+for ($m = 1; $m <= 12; $m++) {
+    $monthKey = sprintf("2025-%02d", $m); // Adjust year dynamically if needed
+   $gainsByMonth[] = $gainmonth[$monthKey] ?? 0; // 0 if no sales
+}
+
 // =====================================================================
-
+$result='';
 // Handle search
-$result = '';
-if(isset($_POST["searchbtn"])){
-    $condition = " WHERE a.Admin_id='$adminid'";
-    switch($currentSection){
-        case 'members':
-            if($where !== '') $condition .= " AND t.fname LIKE '%$where%'";
-            $membersResult = Search('member', $condition);
-                header("Location: ".$_SERVER['PHP_SELF']);
-                exit();
-            break;
-        case 'coaches':
-            if($where !== '') $condition .= " AND t.fname LIKE '%$where%'";
-             $coachesResult = Search('coach', $condition);
-                 header("Location: ".$_SERVER['PHP_SELF']);
-                 exit();
-            break;
-        case 'products':
-            if($where !== '') $condition .= " AND t.type LIKE '%$where%'";
-            $productsResult = Search('product',$condition);
-                header("Location: ".$_SERVER['PHP_SELF']);
-                exit();
-            break;
-        case 'section':
-            if($where !== '') $condition .= " AND t.sectype LIKE '%$where%'";
-           $sectionResult = Search('section', $condition);
-               header("Location: ".$_SERVER['PHP_SELF']);
-               exit();
-            break;
-    }
-}
+include 'Search.php';
 
+include 'Insert.php';
 // Handle adding member
-if(isset($_POST["save"]) && $currentSection === 'members'){
-    $memberfname = trim($_POST['memberfname'] ?? ''); 
-    $memberlname = trim($_POST['memberlname'] ?? ''); 
-    $memberage = trim($_POST['memberage'] ?? ''); 
-    $membergender = trim($_POST['membergender'] ?? ''); 
-    $membercoach = trim($_POST['coachofmember'] ?? ''); 
-    $membersubscription = trim($_POST['membersubscription'] ?? ''); 
-    $membersection = trim($_POST['membersection'] ?? ''); 
-    $memberweight = trim($_POST['memberweight'] ?? ''); 
-    $memberheight = trim($_POST['memberheight'] ?? ''); 
-    $memberlock = trim($_POST['memberlock'] ?? ''); 
-    $memberphone = trim($_POST['memberphone'] ?? ''); 
-    $membersubdate = trim($_POST['sub_date'] ?? ''); 
-    $memberenddate = trim($_POST['end_date'] ?? ''); 
-    $coachid = null;
-    $coachquery="SELECT cid FROM coach WHERE fname='$membercoach'";
-    $coachidresult=mysqli_query($conn,$coachquery);
-    if($row5=mysqli_fetch_assoc($coachidresult)){
-        $coachid=$row5["cid"];
-    }
-    $secid=null;
-    $sectionquery="SELECT section_id FROM section WHERE sectype='$membersection'";
-    $secidresult=mysqli_query($conn,$sectionquery);
-    if($row6=mysqli_fetch_assoc($secidresult)){
-        $secid=$row6["section_id"];
-    }
-    $checkQuery = "SELECT * FROM member WHERE locknb='$memberlock' AND Admin_id='$adminid'"; 
-    $checkResult = mysqli_query($conn, $checkQuery); 
-    if(mysqli_num_rows($checkResult) > 0){ 
-        echo "<script>alert('Locker # $memberlock is already taken. Please choose another locker.');</script>"; 
-    } else { 
-      $condition = "(fname, lname, age, gender, cid, sub_date, end_date, section_id, Admin_id, weight, height, locknb, phonenb) VALUES('$memberfname','$memberlname',$memberage,'$membergender',$coachid,'$membersubdate','$memberenddate',$secid,$adminid,$memberweight,$memberheight,$memberlock,'$memberphone')";
-
-        insert('member', $condition);
-         header("Location: ".$_SERVER['PHP_SELF']);
-    exit();
-    }
-}
-
-if(isset($_POST["save"]) && $currentSection === 'coaches'){
-    $coachfname = trim($_POST['coachfname'] ?? ''); 
-    $coachlname = trim($_POST['coachlname'] ?? ''); 
-    $coachage = trim($_POST['coachage'] ?? ''); 
-    $coachgender = trim($_POST['coachgender'] ?? ''); 
-    $coachsalary = trim($_POST['coachsalary'] ?? ''); 
-    $coachsection = trim($_POST['coachsection'] ?? ''); 
-    $experince = trim($_POST['experience'] ?? ''); 
-    $trainingdays = trim($_POST['traningdays'] ?? ''); 
-    $coachphone = trim($_POST['coachphone'] ?? ''); 
-    $coachlock = trim($_POST['coachlock'] ?? ''); 
-    $coachlimitnb = trim($_POST['coachlimitnb'] ?? ''); 
-    $coachUsername = trim($_POST['coachusername'] ?? ''); 
-    $coachPassword = trim($_POST['coachpassword'] ?? '');
-     $secid=null;
-    $sectionquery="SELECT section_id FROM section WHERE sectype='$coachsection'";
-    $secidresult=mysqli_query($conn,$sectionquery);
-    if($row6=mysqli_fetch_assoc($secidresult)){
-        $secid=$row6["section_id"];
-    }
-    $checkcoachQuery = "SELECT * FROM coach WHERE locknb='$coachlock' AND Admin_id='$adminid'"; 
-    $checkcoachlockResult = mysqli_query($conn, $checkcoachQuery); 
-    $checkusername = "SELECT * FROM coach WHERE username='$coachUsername' AND Admin_id='$adminid'";
-    $checkusernameresult = mysqli_query($conn,$checkusername);
-    if(mysqli_num_rows($checkcoachlockResult) > 0){ 
-        echo "<script>alert('Locker # $coachlock is already taken. Please choose another locker.');</script>"; 
-    }
-    else if(mysqli_num_rows($checkusernameresult)>0){
-         echo "<script>alert('Username $coachUsername is already taken. Please choose another username.');</script>"; 
-    }
-    else { 
-      $condition = "(Admin_id, fname, lname, age, gender, salary, section_id, experience, trainingdays, phonenb, locknb, limitnb,username,password) VALUES($adminid,'$coachfname','$coachlname','$coachage','$coachgender',$coachsalary,$secid,'$experince','$trainingdays','$coachphone',$coachlock,$coachlimitnb,'$coachUsername','$coachPassword')";
-
-        insert('coach', $condition);
-         header("Location: ".$_SERVER['PHP_SELF']);
-    exit();
-    }
-}
-
-if(isset($_POST["save"]) && $currentSection === 'products'){
-    $producttype     = trim($_POST['producttype'] ?? '');
-    $productprice    = trim($_POST['productprice'] ?? '');
-    $productquantity = trim($_POST['productquantity'] ?? '');
-
-    // IMAGE
-    $insertimage = $_FILES["productimg"]["tmp_name"];
-    $image_name  = $_FILES["productimg"]["name"];
-
-    $folder = "gymimage/" . $image_name;
-    move_uploaded_file($insertimage, $folder);
-
-    $condition = "(Admin_id, type, price, quantity, product_img)
-                  VALUES ($adminid, '$producttype', $productprice, $productquantity, '$image_name')";
-
-    insert('product', $condition);
-     header("Location: ".$_SERVER['PHP_SELF']);
-    exit();
-}
-if(isset($_POST["save"]) && $currentSection === 'sections'){
-    $sectiontype     = trim($_POST['sectype'] ?? '');
-    $sectionprice    = trim($_POST['secprice'] ?? '');
-    $sectioncourse = trim($_POST['seccourse'] ?? '');
-    $sessionday = trim($_POST['sessiontime'] ?? '');
-    $sessiontime  = trim($_POST['sessionday'] ?? '');
-
-    $condition = "(Admin_id, sectype, secprice, coursetype, sessiontime,sessiondate)
-                  VALUES ($adminid, '$sectiontype', $sectionprice,'$sectioncourse', '$sessiontime', '$sessionday')";
-
-    insert('section', $condition);
-     header("Location: ".$_SERVER['PHP_SELF']);
-    exit();
-}
-if(isset($_POST["delete"])){
-    switch($currentSection){
-    case 'members':
-        $result=$_POST["delete"];
-        $condition = "mid='$result'";
-        delete('member',$condition);
-        header("Location: ".$_SERVER['PHP_SELF']);
-        exit();
-        break;
-    case 'coaches':
-        $result=$_POST["delete"];
-        $condition = "cid='$result'";
-        delete('coach',$condition);
-        header("Location: ".$_SERVER['PHP_SELF']);
-        exit();
-        break;
-    case 'products':
-        $result=$_POST["delete"];
-        $condition = "product_id='$result'";
-        delete('product',$condition);
-        header("Location: ".$_SERVER['PHP_SELF']);
-        exit();
-        break;
-}
-}
+include 'Delete.php';
 if(isset($_POST["sell"])){
     $id = $_POST["sell"];
-    sell($id);
+    sell($id,$adminid);
       header("Location: ".$_SERVER['PHP_SELF']);
         exit();
 }
@@ -225,6 +70,7 @@ window.changeSection = function(sec){
     const title = document.getElementById("title");
     if(title) title.innerText = sec.charAt(0).toUpperCase() + sec.slice(1);
     const searchinput = document.getElementById("searchinput");
+    const submitsearch = document.getElementById("submitsearch");
     if(searchinput) searchinput.placeholder = "Search For " + sec.charAt(0).toUpperCase() + sec.slice(1) + "...";
     const currentsectionInput = document.getElementById("currentSectionInput");
     if(currentsectionInput) currentsectionInput.value = sec;
@@ -238,10 +84,14 @@ window.changeSection = function(sec){
     // Show selected section
     if(sec === 'dashboard'){
         const dashboard = document.getElementById('dashboard');
+        searchinput.style.display = "none";
+        submitsearch.style.display = "none";
         if(dashboard) dashboard.style.display = 'flex';
     } else {
         const sectionEl = document.getElementById(sec + 'Section');
         if(sectionEl) sectionEl.style.display = 'flex';
+         searchinput.style.display = "inline-flex";
+        submitsearch.style.display = "inline-flex";
     }
 
     // Add New button
@@ -298,6 +148,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <body>
 <div id="sidebar">
     <h2 id="titledashboard">GYM ADMIN</h2>
+    <p>Username:<?php echo $adminusername; ?></p>
     <button class="nav-btn" onclick="changeSection('dashboard')">Dashboard</button>
     <button class="nav-btn" onclick="changeSection('members')">Members</button>
     <button class="nav-btn" onclick="changeSection('coaches')">Coaches</button>
@@ -311,12 +162,9 @@ window.addEventListener('DOMContentLoaded', function() {
 <form action="" method="post">
     <input type="hidden" name="currentSection" id="currentSectionInput" value="<?php echo $currentSection; ?>">
     <input type="search" class="search" id="searchinput" name="searchfield" placeholder="Search...">
-    <input type="submit" class="btnsearch" name="searchbtn" value="Search">
+    <input type="submit" class="btnsearch" id="submitsearch" name="searchbtn" value="Search">
 </form>
-<div id="account">
-<h2><?php echo $adminusername; ?></h2>
-<img src="gymimage/gym.jpg">
-</div>
+
 </div>
 
 <h1 id="title">Dashboard</h1>
@@ -325,6 +173,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
 <div id="dashboard">
 <canvas id="gymGainsChart" style="width:100%; max-width:600px;height:200px"></canvas>
+<table class="datatable"><?php echo $dashboardresult ?></table>
 </div>
 
 <div id="membersSection">
@@ -352,11 +201,12 @@ window.addEventListener('DOMContentLoaded', function() {
     <h3>Age</h3>
     <h3>Gender</h3>
     <h3>Rate</h3>
+    <h3>Salary</h3>
     <h3>Experience</h3>
     <h3>Phonenb</h3>
     <h3>Locknb #</h3>
     <h3>Trianingdays</h3>
-     <h3>Delete</h3>
+    <h3>Delete</h3>
     <h3>Edit</h3>
     </div>
     <?php echo $result && $currentSection==='coaches' ? $result : $coachesResult; ?>
@@ -435,7 +285,13 @@ window.addEventListener('DOMContentLoaded', function() {
         </div>
         <select class="in" name="coachsection">
             <option>--select Section--</option>
-            <option>Karate</option>
+                 <?php
+             $query4="SELECT * FROM section WHERE Admin_id='$adminid'";
+            $sql4=mysqli_query($conn,$query4);
+            while($row4=mysqli_fetch_assoc($sql4)){
+                echo "<option value='{$row4['sectype']}'>{$row4['sectype']}</option>";
+            }
+          ?>
         </select>
         <input type="number" class="in" name="coachsalary" placeholder="Salary">
         <input type="text" class="in" name="traningdays" placeholder="Trainingdays">
@@ -489,12 +345,15 @@ window.addEventListener('DOMContentLoaded', function() {
         <a href="admindashboard.php" class="modal-href">No</a>
     </div>
 </div>
+
+
 <!-- Modals remain unchanged -->
 
 
 <script>
 // Chart
 const gainChart = document.getElementById('gymGainsChart');
+const gainData = <?php echo json_encode($gainsByMonth); ?>;//conver from php array to javascript array
 if (gainChart) {
     new Chart(gainChart, {
         type: 'line',
@@ -502,7 +361,7 @@ if (gainChart) {
             labels: ["Jan","Feb","Mar","Apr","May","Jun","July","August","September","October","November","December"],
             datasets: [{
                 label: "Gym Gains ($)",
-                data: [100,200,300,400,500,600,700,800,900,1000,1100,1200],
+                data: gainData,
                 borderWidth: 3,
                 tension: 0.3
             }]

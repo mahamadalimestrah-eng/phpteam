@@ -194,11 +194,12 @@
    #productsSection {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
     background: #111;
     border-radius: 10px;
     padding: 20px;
-    justify-content: center;
+    
 }
 
 #productsSection .product-item {
@@ -222,7 +223,6 @@
 #productsSection img {
     width: 100%;
     height: 150px;
-
     border-radius: 8px;
     margin-bottom: 10px;
 }
@@ -251,8 +251,7 @@
 
 /* Sell */
 #productsSection .product-actions button[name="sell"] {
-       flex: 1;
-    padding: 8px 0;
+    padding: 10px 15px 8px 15px;
     border-radius: 6px;
     border: none;
     font-weight: bold;
@@ -263,8 +262,17 @@
 }
 
 /* Edit */
-.edit ,.delete {
-       flex: 1;
+.edit{   
+    padding: 10px 15px 8px 15px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    background: black;
+    color: white;
+}
+.delete {     
     padding: 8px;
     border-radius: 6px;
     border: none;

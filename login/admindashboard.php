@@ -38,11 +38,191 @@ for ($m = 1; $m <= 12; $m++) {
 // =====================================================================
 $result='';
 // Handle search
-include 'Search.php';
+//search
+if(isset($_POST["searchbtn"])){
+    $condition = " WHERE a.Admin_id='$adminid'";
+    switch($currentSection){
+        case 'members':
+            if(!empty($where)) $condition .= " AND t.fname LIKE '%$where%'";
+            $membersResult = Search('member', $condition);
+            break;
 
-include 'Insert.php';
-// Handle adding member
-include 'Delete.php';
+        case 'coaches':
+            if(!empty($where)) $condition .= " AND t.fname LIKE '%$where%'";
+            $coachesResult = Search('coach', $condition);
+            break;
+
+        case 'products':
+            if(!empty($where)) $condition .= " AND t.type LIKE '%$where%'";
+            $productsResult = Search('product', $condition);
+            break;
+
+        case 'section':
+            if(!empty($where)) $condition .= " AND t.sectype LIKE '%$where%'";
+            $sectionResult = Search('section', $condition);
+            break;
+    }
+}
+//insert section
+if(isset($_POST["save"]) && $currentSection === 'members'){
+    $memberfname = trim($_POST['memberfname'] ?? ''); 
+    $memberlname = trim($_POST['memberlname'] ?? ''); 
+    $memberage = trim($_POST['memberage'] ?? ''); 
+    $membergender = trim($_POST['membergender'] ?? ''); 
+    $membercoach = trim($_POST['coachofmember'] ?? ''); 
+    $membersubscription = trim($_POST['membersubscription'] ?? ''); 
+    $membersection = trim($_POST['membersection'] ?? ''); 
+    $memberweight = trim($_POST['memberweight'] ?? ''); 
+    $memberheight = trim($_POST['memberheight'] ?? ''); 
+    $memberlock = trim($_POST['memberlock'] ?? ''); 
+    $memberphone = trim($_POST['memberphone'] ?? ''); 
+    $membersubdate = trim($_POST['sub_date'] ?? ''); 
+    $memberenddate = trim($_POST['end_date'] ?? ''); 
+    $coachid = null;
+    $coachquery="SELECT cid FROM coach WHERE fname='$membercoach'";
+    $coachidresult=mysqli_query($conn,$coachquery);
+    if($row5=mysqli_fetch_assoc($coachidresult)){
+        $coachid=$row5["cid"];
+    }
+    $secid=null;
+    $sectionquery="SELECT section_id FROM section WHERE sectype='$membersection'";
+    $secidresult=mysqli_query($conn,$sectionquery);
+    if($row6=mysqli_fetch_assoc($secidresult)){
+        $secid=$row6["section_id"];
+    }
+    $checkQuery = "SELECT * FROM member WHERE locknb='$memberlock' AND Admin_id='$adminid'"; 
+    $checkResult = mysqli_query($conn, $checkQuery); 
+    if(mysqli_num_rows($checkResult) > 0){ 
+        $_SESSION['error'] = "Locker # $memberlock is already taken.";
+header("Location: ".$_SERVER['PHP_SELF']);
+exit();
+
+    } else { 
+      $condition = "(fname, lname, age, gender, cid, sub_date, end_date, section_id, Admin_id, weight, height, locknb, phonenb) VALUES('$memberfname','$memberlname',$memberage,'$membergender',$coachid,'$membersubdate','$memberenddate',$secid,$adminid,$memberweight,$memberheight,$memberlock,'$memberphone')";
+
+        insert('member', $condition);
+         header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
+    }
+}
+
+if(isset($_POST["save"]) && $currentSection === 'coaches'){
+    $coachfname = trim($_POST['coachfname'] ?? ''); 
+    $coachlname = trim($_POST['coachlname'] ?? ''); 
+    $coachage = trim($_POST['coachage'] ?? ''); 
+    $coachgender = trim($_POST['coachgender'] ?? ''); 
+    $coachsalary = trim($_POST['coachsalary'] ?? ''); 
+    $coachsection = trim($_POST['coachsection'] ?? ''); 
+    $experince = trim($_POST['experience'] ?? ''); 
+    $trainingdays = trim($_POST['traningdays'] ?? ''); 
+    $coachphone = trim($_POST['coachphone'] ?? ''); 
+    $coachlock = trim($_POST['coachlock'] ?? ''); 
+    $coachlimitnb = trim($_POST['coachlimitnb'] ?? ''); 
+    $coachUsername = trim($_POST['coachusername'] ?? ''); 
+    $coachPassword = trim($_POST['coachpassword'] ?? '');
+     $secid=null;
+    $sectionquery="SELECT section_id FROM section WHERE sectype='$coachsection'";
+    $secidresult=mysqli_query($conn,$sectionquery);
+    if($row6=mysqli_fetch_assoc($secidresult)){
+        $secid=$row6["section_id"];
+    }
+    $checkcoachQuery = "SELECT * FROM coach WHERE locknb='$coachlock' AND Admin_id='$adminid'"; 
+    $checkcoachlockResult = mysqli_query($conn, $checkcoachQuery); 
+    $checkusername = "SELECT * FROM coach WHERE username='$coachUsername' AND Admin_id='$adminid'";
+    $checkusernameresult = mysqli_query($conn,$checkusername);
+    if(mysqli_num_rows($checkcoachlockResult) > 0){ 
+       $_SESSION['error'] = "Locker # $memberlock is already taken.";
+header("Location: ".$_SERVER['PHP_SELF']);
+exit();
+
+    }
+    else if(mysqli_num_rows($checkusernameresult)>0){
+        $_SESSION['error'] = "Username $coachUsername is already taken.";
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+
+    }
+    else { 
+      $condition = "(Admin_id, fname, lname, age, gender, salary, section_id, experience, trainingdays, phonenb, locknb, limitnb,username,password) VALUES($adminid,'$coachfname','$coachlname','$coachage','$coachgender',$coachsalary,$secid,'$experince','$trainingdays','$coachphone',$coachlock,$coachlimitnb,'$coachUsername','$coachPassword')";
+
+         insert('coach', $condition);
+         header("Location: ".$_SERVER['PHP_SELF']);
+         exit();
+    }
+}
+
+if(isset($_POST["save"]) && $currentSection === 'products'){
+    $producttype     = trim($_POST['producttype'] ?? '');
+    $productprice    = trim($_POST['productprice'] ?? '');
+    $productquantity = trim($_POST['productquantity'] ?? '');
+
+    // IMAGE
+    $insertimage = $_FILES["productimg"]["tmp_name"];
+    $image_name  = $_FILES["productimg"]["name"];
+
+    $folder = "gymimage/" . $image_name;
+    move_uploaded_file($insertimage, $folder);
+
+    $condition = "(Admin_id, type, price, quantity, product_img)
+                  VALUES ($adminid, '$producttype', $productprice, $productquantity, '$image_name')";
+
+    insert('product', $condition);
+     header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
+}
+if(isset($_POST["save"]) && $currentSection === 'sections'){
+    $sectiontype     = trim($_POST['sectype'] ?? '');
+    $sectionprice    = trim($_POST['secprice'] ?? '');
+    $sectioncourse = trim($_POST['seccourse'] ?? '');
+    $sessionday = trim($_POST['sessiontime'] ?? '');
+    $sessiontime  = trim($_POST['sessionday'] ?? '');
+
+    $condition = "(Admin_id, sectype, secprice, coursetype, sessiontime,sessiondate)
+                  VALUES ($adminid, '$sectiontype', $sectionprice,'$sectioncourse', '$sessiontime', '$sessionday')";
+
+    insert('section', $condition);
+     header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
+}
+// delete
+if(isset($_POST["delete"])){
+    switch($currentSection){
+    case 'members':
+        $result=$_POST["delete"];
+        $condition = "mid='$result'";
+        delete('member',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+        break;
+    case 'coaches':
+        $result=$_POST["delete"];
+        $condition = "cid='$result'";
+        delete('coach',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+        break;
+    case 'products':
+        $result=$_POST["delete"];
+        $condition = "product_id='$result'";
+        delete('product',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+        break;
+    case 'section':
+          $result=$_POST["delete"];
+        $condition = "section_id='$result'";
+        delete('section',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+        break;
+    case 'dashboard':
+          $result=$_POST["delete"];
+        $condition = "sale_id='$result'";
+        delete('sales',$condition);
+        header("Location: ".$_SERVER['PHP_SELF']);
+        exit();
+}
+}
 if(isset($_POST["sell"])){
     $id = $_POST["sell"];
     sell($id,$adminid);
@@ -188,8 +368,6 @@ window.addEventListener('DOMContentLoaded', function() {
     <h3>Height</h3>
     <h3>Locknb #</h3>
     <h3>Phonenb</h3>
-    <h3>Delete</h3>
-    <h3>Edit</h3>
     </div>
     <?php echo $result && $currentSection==='members' ? $result : $membersResult; ?>
 </div>
@@ -206,8 +384,6 @@ window.addEventListener('DOMContentLoaded', function() {
     <h3>Phonenb</h3>
     <h3>Locknb #</h3>
     <h3>Trianingdays</h3>
-    <h3>Delete</h3>
-    <h3>Edit</h3>
     </div>
     <?php echo $result && $currentSection==='coaches' ? $result : $coachesResult; ?>
 </div>
@@ -371,4 +547,10 @@ if (gainChart) {
 }
 </script>
 </body>
+<?php
+if (isset($_SESSION['error'])) {
+    echo "<script>alert('{$_SESSION['error']}');</script>";
+    unset($_SESSION['error']);
+}?>
+
 </html>

@@ -227,7 +227,7 @@ function sell($id,$adminid){
 }
 function displaysales($admin_id){
     include 'connect.php';
-    $query = "SELECT s.product_id, p.type, s.quantity, s.sale_date, s.sale_time
+    $query = "SELECT s.product_id, p.type, s.quantity, s.sale_date, s.sale_time,s.sale_id
               FROM sales s
               JOIN product p ON p.product_id = s.product_id
               WHERE s.Admin_id = '$admin_id'";
@@ -242,6 +242,7 @@ function displaysales($admin_id){
             <td>Quantity Sold</td>
             <td>Sale Date</td>
             <td>Sale Time</td>
+            <td>Delete</td>
         </tr>
     ";
 
@@ -254,6 +255,11 @@ function displaysales($admin_id){
                 <td>{$row['quantity']}</td>
                 <td>{$row['sale_date']}</td>
                 <td>{$row['sale_time']}</td>
+                <td>
+                <form action='' method='post'>
+                 <button type='submit' name='delete' class='delete' value='{$row['sale_id']}'>Delete</button>
+                </form>
+                </td>
             </tr>
         ";
     }

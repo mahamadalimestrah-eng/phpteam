@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gym Management System - Admin Dashboard</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background: #1e1f26;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+    }
+    #container {
+        display: flex;
+        padding: 20px;
+    }
+    #sidebar {
+        width: 250px;
+        background: #2b2d42;
+        color: #fff;
+        padding: 20px;
+        height: 100vh;
+    }
+    #sidebar h3 {
+        margin-top: 0;
+    }
+    #sidebar a {
+        display: block;
+        padding: 10px;
+        margin: 8px 0;
+        background: #3a3d5c;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+    #sidebar a:hover {
+        background: #4c4f74;
+    }
+    #content {
+        flex: 1;
+        padding: 20px;
+    }
+    .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+    .card h2 {
+        margin-top: 0;
+    }
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    button {
+        background: #1e88e5;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #1669bb;
+    }
+</style>
+</head>
+<body>
+<header>Gym Management System - Admin Panel</header>
+<div id="container">
+    <div id="sidebar">
+        <h3>Admin Menu</h3>
+        <a href="#addMember">Add Member</a>
+        <a href="#addCoach">Add Coach</a>
+        <a href="#addSection">Add Section</a>
+        <a href="#viewMembers">View Members</a>
+        <a href="#viewCoaches">View Coaches</a>
+        <a href="#logout">Logout</a>
+    </div>
+    <div id="content">
+
+        <div class="card" id="addMember">
+            <h2>Add Member</h2>
+            <form>
+                <input type="text" placeholder="Member Name" required />
+                <input type="text" placeholder="Phone Number" required />
+                <select>
+                    <option>Select Membership Type</option>
+                    <option>Monthly</option>
+                    <option>3 Months</option>
+                    <option>Yearly</option>
+                </select>
+                <button type="submit">Add Member</button>
+            </form>
+        </div>
+
+        <div class="card" id="addCoach">
+            <h2>Add Coach</h2>
+            <form>
+                <input type="text" placeholder="Coach Name" required />
+                <input type="text" placeholder="Specialization" required />
+                <button type="submit">Add Coach</button>
+            </form>
+        </div>
+
+        <div class="card" id="addSection">
+            <h2>Add Section</h2>
+            <form>
+                <input type="text" placeholder="Section Name (e.g., Cardio, Boxing)" required />
+                <select>
+                    <option>Select Coach</option>
+                    <option>Coach 1</option>
+                    <option>Coach 2</option>
+                </select>
+                <button type="submit">Add Section</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

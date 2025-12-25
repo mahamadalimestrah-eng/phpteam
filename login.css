@@ -1,0 +1,108 @@
+  body{
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url(gymimage/gym.jpg);
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: top;
+            background-repeat: no-repeat;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        form{
+            width: 60%;
+            height: 450px;
+            background-color: white;
+            border-radius: 20px;
+            display: flex;
+        }
+        #hello{
+            width: 50%;
+            background-color:black;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-radius: 20px 85px 85px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #hello h1{
+            color:white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+        #hello p{
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: x-large;
+            font-weight:550;
+            margin-top: 10px;
+        }
+        #hello button{
+            background-color: gold;
+            padding: 10px 50px;
+            border: 1.5px solid white;
+            color: white;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: 0.5s;
+            font-size: large;
+        }
+        #hello button:hover{
+            background-color: black;
+            cursor: pointer;
+        }
+        #loginDiv{
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        #loginDiv h1{
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 0;
+        }
+        #loginDiv input{
+            width: 90%;
+            padding: 12px;
+            background-color:gold;
+            border: none;
+            border-radius: 5px;
+            color:black;
+        }
+        #loginDiv a{
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            text-decoration: none;
+            color:black;
+                }
+         #loginDiv a:hover{
+            text-decoration: underline;
+            color: gold;
+        }
+        #loginDiv button{
+            width: 90%;
+            background-color:gold;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: large;
+            font-weight: 500;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            margin-bottom: 0;
+            transition: 0.5s;
+        }
+        #loginDiv button:hover{
+            background-color: black;
+            cursor: pointer;
+        }

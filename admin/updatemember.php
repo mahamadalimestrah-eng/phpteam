@@ -1,9 +1,9 @@
 <?php
 session_start();
 $admin_name=$_SESSION["username"];
-include 'connect.php';
+include '../connect.php';
 include 'AdminFunctions.php';
-$query2="SELECT * FROM admin WHERE username='$admin_name'";
+$query2="SELECT * FROM users WHERE username='$admin_name'";
 $resultadminid=mysqli_query($conn,$query2);
 if($row2=mysqli_fetch_assoc($resultadminid)){
     $admin_id=$row2["Admin_id"];
@@ -72,9 +72,7 @@ if (isset($_POST["edit"])) {
         </form>
     </div>";
 }
-$cid = '';
-$secid = '';
-
+// Handle update
 // Handle update
 if (isset($_POST["update"])) {
     $member_id = $_POST['member_id'];
@@ -90,36 +88,50 @@ if (isset($_POST["update"])) {
     $height = $_POST['memberheight'];
     $lock = $_POST['memberlock'];
     $phone = $_POST['memberphone'];
-$query0="SELECT * FROM coach WHERE fname='$coach'";
-$resultcoachid=mysqli_query($conn,$query0);
-if($row=mysqli_fetch_assoc($resultcoachid)){
-    $cid=$row["cid"];
-}
-$query1="SELECT * FROM section WHERE sectype='$section'";
-$resultsectionid=mysqli_query($conn,$query1);
-if($row1=mysqli_fetch_assoc($resultsectionid)){
-    $secid=$row1["section_id"];
-}
 
-    $query = "UPDATE member SET
-                fname = '$fname',
-                lname = '$lname',
-                age = '$age',
-                gender = '$gender',
-                cid = '$cid',
-                sub_date = '$sub_date',
-                end_date = '$end_date',
-                section_id = '$secid',
-                weight = '$weight',
-                height = '$height',
-                locknb = '$lock',
-                phonenb = '$phone'
-                WHERE mid = '$member_id' AND Admin_id = '$admin_id'";
+    // Handle coach ID safely
+    if (!empty($coach)) {
+        $query0 = "SELECT cid FROM coach WHERE cid='$coach' AND Admin_id='$admin_id'";
+        $resultcoachid = mysqli_query($conn, $query0);
+        $row = mysqli_fetch_assoc($resultcoachid);
+        $cid = $row['cid'] ?? 'NULL';
+    } else {
+        $cid = 'NULL';
+    }
+
+    // Handle section ID safely
+    if (!empty($section)) {
+        $query1 = "SELECT section_id FROM section WHERE section_id='$section' AND Admin_id='$admin_id'";
+        $resultsectionid = mysqli_query($conn, $query1);
+        $row1 = mysqli_fetch_assoc($resultsectionid);
+        $secid = $row1['section_id'] ?? 'NULL';
+    } else {
+        $secid = 'NULL';
+    }
+
+    // Build query using integers and NULL correctly
+    $query = "
+        UPDATE member SET
+            fname = '$fname',
+            lname = '$lname',
+            age = $age,
+            gender = '$gender',
+            cid = " . ($cid === 'NULL' ? "NULL" : $cid) . ",
+            sub_date = '$sub_date',
+            end_date = '$end_date',
+            section_id = " . ($secid === 'NULL' ? "NULL" : $secid) . ",
+            weight = $weight,
+            height = $height,
+            locknb = $lock,
+            phonenb = '$phone'
+        WHERE mid = $member_id AND Admin_id = $admin_id
+    ";
 
     mysqli_query($conn, $query);
     header("Location:admindashboard.php");
     exit();
 }
+
 ?>
 
 <!DOCTYPE html>

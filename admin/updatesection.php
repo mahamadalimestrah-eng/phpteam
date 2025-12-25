@@ -1,12 +1,12 @@
 <?php
 session_start();
-include 'connect.php';
+include '../connect.php';
 include 'AdminFunctions.php';
 
 $admin_name = $_SESSION["username"];
 
 // Get admin id
-$queryAdmin = "SELECT * FROM admin WHERE username='$admin_name'";
+$queryAdmin = "SELECT * FROM users WHERE username='$admin_name'";
 $resultAdmin = mysqli_query($conn, $queryAdmin);
 if ($rowAdmin = mysqli_fetch_assoc($resultAdmin)) {
     $admin_id = $rowAdmin["Admin_id"];

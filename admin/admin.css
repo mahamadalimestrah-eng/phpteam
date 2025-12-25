@@ -15,7 +15,7 @@
     }
     #sidebar {
         width:250px; 
-        background-image: url('gymimage/gym.jpg');
+        background-image: url('../gymimage/gym.jpg');
         background-size: cover;        /* Cover the entire sidebar */
         background-position: center;   /* Center the image */
         background-repeat: no-repeat;  /* Don't repeat the image */
@@ -61,6 +61,25 @@
         padding:30px; 
         overflow-y:auto;
     }
+    .welcome-message {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(90deg, gold, gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin: 20px 0 40px;
+    letter-spacing: 1px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
     #topBar {
         display:flex; 
         justify-content:space-between; 
@@ -97,18 +116,38 @@
         color:#fff; 
         cursor:pointer;
     }
-    table {
-        width:100%; 
-        border-collapse:collapse; 
-        margin-top:15px;
-    }
-    th, td {
-        padding:12px; 
-        border-bottom:1px solid #333;
-    }
-    th {
-        background:#222;
-    }
+ .datatable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #111; /* dark background */
+    color: #fff; /* text color */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.datatable th,
+.datatable td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+.datatable th {
+    background: #222; /* header background */
+    color: gold;
+    font-weight: bold;
+}
+
+.datatable tr:nth-child(even) {
+    background: #1a1a1a; /* striped effect */
+}
+
+.datatable tr:hover {
+    background: #333;
+    cursor: pointer;
+}
+
     #dashboard{
         display: flex;
         flex-direction: column;
@@ -168,27 +207,9 @@
     
 #membersSection .info,.memberdisplay,#coachesSection .info,.coachdisplay {
     display: grid;
-    grid-template-columns: repeat(12, 1fr); /* 11 columns for member fields */
+    grid-template-columns: repeat(13, 1fr); /* 11 columns for member fields */
     gap: 5px;
     align-items: center;
-}
-
-.memberdisplay h3,.coachdisplay h3 {
-    margin: 0;
-    text-align: center; /* optional */
-    color: black;
-}
-#membersSection .info h3,#coachesSection .info h3{
-    margin: 0;
-    text-align: center; /* optional */
-    color: gold;
-}
-.memberdisplay, .coachdisplay {
-    background-color: gold;
-    border-radius: 8px;
-    padding: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    font-size: 14px;
 }
 
    #productsSection {
@@ -370,7 +391,7 @@
         cursor:pointer;
         font-weight:bold;
         margin-top:10px;
-        display: none;       /* hide by default */
+        display: flex;       /* hide by default */
         width: 180px;
         margin-bottom: 15px;
     }
@@ -403,3 +424,112 @@
         background: #ffdd55;
     }
     .modal-show { display: flex !important; }
+.info-boxes {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.info-box {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    padding: 20px 25px;
+    border-radius: 15px;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 10px;
+}
+
+.info-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.info-box i {
+    font-size: 50px;
+    margin-right: 20px;
+    opacity: 0.9;
+}
+
+/* Text inside box */
+.info-text h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.info-text p {
+    margin: 5px 0 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Colorful gradients */
+.members-box {
+    background: linear-gradient(135deg, gold, black);
+}
+
+.coaches-box {
+    background: linear-gradient(135deg, gold, black);
+}
+
+.products-box {
+    background: linear-gradient(135deg, gold, black);
+}
+.sections-box{
+     background: linear-gradient(135deg, gold, black);
+}
+.firstboxes,.secondboxes{
+    display: flex;
+    flex-direction: row;
+}
+.toast {
+    position: fixed;
+    top: 30px;
+    right: -400px;
+    min-width: 300px;
+    background: linear-gradient(135deg, #4CAF50, #2ecc71);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.5s ease;
+    z-index: 9999;
+}
+
+.toast.show {
+    right: 30px;
+}
+
+.toast-icon {
+    font-size: 28px;
+}
+
+.toast-title {
+    font-weight: bold;
+    margin: 0;
+}
+
+.toast-message {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.toast-close {
+    margin-left: auto;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+

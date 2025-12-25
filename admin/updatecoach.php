@@ -1,11 +1,11 @@
 <?php
 session_start();
 $admin_name = $_SESSION["username"];
-include 'connect.php';
+include '../connect.php';
 include 'AdminFunctions.php';
 
 // Get admin id
-$queryAdmin = "SELECT * FROM admin WHERE username='$admin_name'";
+$queryAdmin = "SELECT * FROM users WHERE username='$admin_name'";
 $resultAdmin = mysqli_query($conn, $queryAdmin);
 if ($rowAdmin = mysqli_fetch_assoc($resultAdmin)) {
     $admin_id = $rowAdmin["Admin_id"];
@@ -64,13 +64,6 @@ if (isset($_POST["edit"])) {
 
             <label>Phone:</label>
             <input type='text' class='in' name='coachphone' value='{$coach['phonenb']}' placeholder='Phone'>
-
-            <label>Username:</label>
-            <input type='text' class='in' name='coachusername' value='{$coach['username']}' placeholder='Username'>
-
-            <label>Password:</label>
-            <input type='password' class='in' name='coachpassword' value='{$coach['password']}' placeholder='Password'>
-
             <button type='submit' class='modal-href' name='update'>Update</button>
         </form>
     </div>";
@@ -90,8 +83,6 @@ if (isset($_POST["update"])) {
     $trainingdays  = $_POST['trainingdays'];
     $lock          = $_POST['coachlock'];
     $phone         = $_POST['coachphone'];
-    $username      = $_POST['coachusername'];
-    $password      = $_POST['coachpassword'];
     $queryUpdate = "UPDATE coach SET
                         fname = '$fname',
                         lname = '$lname',
@@ -103,10 +94,8 @@ if (isset($_POST["update"])) {
                         experience = '$experience',
                         trainingdays = '$trainingdays',
                         locknb = '$lock',
-                        phonenb = '$phone',
-                        username = '$username',
-                        password = '$password'
-                    WHERE cid = '$coach_id' AND Admin_id = '$admin_id'";
+                        phonenb = '$phone'
+                        WHERE cid = '$coach_id' AND Admin_id = '$admin_id'";
 
     mysqli_query($conn, $queryUpdate);
     header("Location: admindashboard.php");
